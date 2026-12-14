@@ -19,4 +19,10 @@ export default defineConfig({
       },
     },
   },
+  // Assignment 4: Vitest unit testing setup
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    include: ['src/**/*.test.{js,jsx}'],
+  },
 })

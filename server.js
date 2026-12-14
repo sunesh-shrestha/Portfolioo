@@ -2,6 +2,8 @@ import config from "./server/config/config.js";
 import app from "./server/express.js";
 import router from "./server/assets-router.js";
 import mongoose from "mongoose";
+import express from "express";
+import path from "path";
 
 mongoose.Promise = global.Promise;
 mongoose
@@ -12,8 +14,16 @@ mongoose.connection.on("error", () => {
 });
 
 app.use("/src", router);
-app.get("/", (req, res) => {
-  res.json({ message: "Welcome to My Portfolio application." });
+
+// Assignment 4: serve the built React app (client/dist) from Express
+const CURRENT_WORKING_DIR = process.cwd();
+app.use(
+  express.static(path.join(CURRENT_WORKING_DIR, "client/dist"), { maxAge: "7d" })
+);
+
+// Any other route goes to index.html so React Router can handle it
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(path.join(CURRENT_WORKING_DIR, "client/dist/index.html"));
 });
 
 app.listen(config.port, (err) => {
