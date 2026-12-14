@@ -42,7 +42,7 @@ function Projects() {
             
             {/* Project Image Box Wrapper */}
             <div style={{ width: '100%', height: '200px', backgroundColor: 'var(--bg-tag)', overflow: 'hidden', borderBottom: '1px solid #e2e8f0' }}>
-              <img 
+              <img loading="lazy" 
                 src={project.image} 
                 alt={`${project.title} Screenshot`} 
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
